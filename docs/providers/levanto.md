@@ -1,13 +1,15 @@
 ---
-summary: "Connect Levanto Sage for native typed decisions"
+summary: "Connect Levanto for Sage typed decisions and open-weight LLMs"
 read_when:
   - You want to use Sage as a decision model
+  - You want Levanto's LLMs or its auto router as a chat model
   - You need Sage's supported operations and billing limitations
-title: "Levanto Sage"
+title: "Levanto"
 ---
 
-The optional Levanto plugin connects Sage to OpenClaw's [decision model](/concepts/decision-models)
-role. It does not provide chat completions.
+The optional Levanto plugin connects two Levanto APIs with one key: Sage for
+OpenClaw's [decision model](/concepts/decision-models) role, and Levanto's
+open-weight LLMs as a chat model provider.
 
 It needs OpenClaw `2026.11.5` or later. Each plugin release requires a host with
 at least its own plugin API version, so install the plugin version that matches
@@ -41,6 +43,32 @@ alternate credential source. A foreign base URL override does not inherit Sage
 capabilities: the owning plugin must explicitly declare that native route and
 protocol in its [model catalog](/plugins/manifest/models#task-specific-inference-metadata).
 An empty chat-model list is not such a declaration.
+
+## LLMs
+
+| Property      | Value                                    |
+| ------------- | ---------------------------------------- |
+| Provider id   | `levanto-llm`                            |
+| API           | OpenAI-compatible (`openai-completions`) |
+| Base URL      | `https://api.levanto.ai/v1`              |
+| Default model | `levanto-llm/auto`                       |
+
+The LLMs use the same Levanto key as Sage; there is nothing else to connect.
+Select a model as usual:
+
+```bash
+openclaw models set levanto-llm/auto
+```
+
+`levanto-llm/auto` lets Levanto pick a model for each request. The reply names
+the model that answered. The other models come from the account's live model
+list, with their prices and context sizes:
+
+```bash
+openclaw models list --provider levanto-llm
+```
+
+Sage stays on the `levanto` provider and is not in that list.
 
 ## Native operations
 

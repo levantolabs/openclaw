@@ -1,5 +1,5 @@
 ---
-summary: "Native Yes/No, Choice, Scale, Sort, and Tags decisions with explicit abstention."
+summary: "Sage typed decisions and open-weight LLMs with one Levanto key."
 read_when:
   - You are installing, configuring, or auditing the levanto plugin
 title: "Levanto plugin reference"
@@ -10,7 +10,7 @@ Run `pnpm plugins:inventory:gen` to rebuild it. Hand-written text survives only
 between the openclaw-plugin-reference:manual-start and
 openclaw-plugin-reference:manual-end comment markers. -->
 
-Native Yes/No, Choice, Scale, Sort, and Tags decisions with explicit abstention.
+Sage typed decisions and open-weight LLMs with one Levanto key.
 
 ## Distribution
 
@@ -19,7 +19,7 @@ Native Yes/No, Choice, Scale, Sort, and Tags decisions with explicit abstention.
 
 ## Surface
 
-- Providers: `levanto`
+- Providers: `levanto`, `levanto-llm`
 - Contracts: `decisionProviders`
 
 ## Related docs

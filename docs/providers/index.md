@@ -53,7 +53,7 @@ Looking for chat channel docs (WhatsApp/Telegram/Discord/Slack/Mattermost (plugi
 - [Hugging Face (Inference)](/providers/huggingface)
 - [Kie AI](/providers/kie)
 - [Kilocode](/providers/kilocode)
-- [Levanto Sage (typed decisions, not chat)](/providers/levanto)
+- [Levanto (Sage decisions and open-weight LLMs)](/providers/levanto)
 - [Liquid AI (Decision models)](/providers/liquid-ai)
 - [Liquid Inference](/providers/liquid-inference)
 - [LiteLLM (unified gateway)](/providers/litellm)

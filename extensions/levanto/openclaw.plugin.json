@@ -1,7 +1,7 @@
 {
   "id": "levanto",
-  "name": "Levanto Sage",
-  "description": "Native Yes/No, Choice, Scale, Sort, and Tags decisions with explicit abstention.",
+  "name": "Levanto",
+  "description": "Sage typed decisions and open-weight LLMs with one Levanto key.",
   "categories": [
     "models"
   ],
@@ -10,8 +10,21 @@
     "onStartup": true
   },
   "providers": [
-    "levanto"
+    "levanto",
+    "levanto-llm"
   ],
+  "providerAuthAliases": {
+    "levanto-llm": "levanto"
+  },
+  "providerRequest": {
+    "providers": {
+      "levanto-llm": {
+        "openAICompletions": {
+          "supportsStreamingUsage": true
+        }
+      }
+    }
+  },
   "contracts": {
     "decisionProviders": [
       "levanto"
@@ -120,7 +133,28 @@
             }
           }
         ]
+      },
+      "levanto-llm": {
+        "baseUrl": "https://api.levanto.ai/v1",
+        "api": "openai-completions",
+        "defaultModel": "auto",
+        "models": [
+          {
+            "id": "auto",
+            "name": "Auto",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536
+          }
+        ]
       }
+    },
+    "discovery": {
+      "levanto-llm": "refreshable"
     }
   },
   "configSchema": {

@@ -1,8 +1,11 @@
-# Levanto Sage for OpenClaw
+# Levanto for OpenClaw
 
-Official external plugin for native typed decisions with Levanto Sage. It
-supports Boolean, Choice, Score, Sort, and Tags questions through OpenClaw's
-prepared Decision V2 API. It does not provide chat completions.
+Official external plugin for Levanto. One key gives OpenClaw two things:
+
+- Sage for native typed decisions: Boolean, Choice, Score, Sort, and Tags
+  questions through OpenClaw's prepared Decision V2 API.
+- Levanto's open-weight LLMs as the `levanto-llm` chat model provider, with
+  `levanto-llm/auto` letting Levanto pick a model for each request.
 
 ## Setup
 
@@ -18,8 +21,9 @@ openclaw models auth login --provider levanto
 
 The common credential owner supports agent-scoped profiles and SecretRefs.
 `LEVANTO_API_KEY` is the advertised environment source. Select
-`levanto/levanto-sage` as the agent's `decisionModel`. Connecting a credential
-does not select a model or schedule background work.
+`levanto/levanto-sage` as the agent's `decisionModel`, and a `levanto-llm/...`
+model as the chat model if you want the LLMs. Both use the same key. Connecting a
+credential does not select a model or schedule background work.
 
 Evaluations send explicitly supplied evidence to Levanto and consume the
 account's allowance. The adapter supports inline images for supported operations,
